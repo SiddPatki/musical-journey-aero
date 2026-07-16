@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aerospike SA — Call Cheat Sheet</title>
+<style>
+:root{
+  --artifact-background:#ffffff;--artifact-background-light:#f1f3f6;--artifact-background-mid:#e9ecf1;
+  --artifact-border-light:#e3e6ec;--artifact-border-dark:#cdd2db;--artifact-primary-brand:#3559e6;
+  --artifact-primary-highlight:#0d0f14;--artifact-primary-hover:#2442b8;--artifact-selected:#eaeefc;
+  --artifact-text-primary:#11141a;--artifact-text-secondary:#5c6470;--artifact-text-highlight:#e8eefc;
+  --artifact-positive-background:#e8f6ee;--artifact-positive-text:#11141a;--artifact-positive:#159a6a;--artifact-negative:#dc4c4c;
+}
+html[data-theme='dark']{
+  --artifact-background:#0a0b0e;--artifact-background-light:#121419;--artifact-background-mid:#181b22;
+  --artifact-border-light:#23262e;--artifact-border-dark:#343844;--artifact-primary-brand:#6a92ff;
+  --artifact-primary-highlight:#f5f7fb;--artifact-primary-hover:#88a8ff;--artifact-selected:#1a2030;
+  --artifact-text-primary:#eef0f4;--artifact-text-secondary:#9aa0ad;--artifact-text-highlight:#14213d;
+  --artifact-positive-background:#0e2a1d;--artifact-positive-text:#c8f5da;--artifact-positive:#46d39a;--artifact-negative:#ff6b6b;
+}
+*{box-sizing:border-box;}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;letter-spacing:-0.005em;margin:0;background:var(--artifact-background);color:var(--artifact-text-primary);}
+h1,h2,h3{font-weight:400;line-height:1.05;letter-spacing:-0.02em;margin:0;}
+h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:300;}
+h2{font-size:clamp(1.4rem,3vw,2rem);}
+h3{font-size:1.1rem;font-weight:600;}
+p{margin:0 0 10px;}
+.eyebrow{font-family:"SF Mono","IBM Plex Mono","Consolas",monospace;font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--artifact-text-secondary);}
+.tag{display:inline-block;font-family:"SF Mono",monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--artifact-selected);color:var(--artifact-primary-brand);margin-bottom:8px;}
+.card{background:var(--artifact-background-light);border:1px solid var(--artifact-border-light);border-radius:8px;padding:16px 18px;}
+.band{background:var(--artifact-text-highlight);color:var(--artifact-text-primary);border-radius:8px;padding:18px 20px;}
+.callout{border:1px solid var(--artifact-border-dark);border-radius:8px;padding:14px 18px;}
+.callout .eyebrow{color:var(--artifact-primary-brand);margin-bottom:6px;display:block;}
+ul,ol{margin:6px 0 10px;padding-left:20px;}li{margin-bottom:5px;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+th{font-family:"SF Mono",monospace;font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--artifact-text-secondary);text-align:left;padding:9px 11px;border-bottom:1px solid var(--artifact-border-dark);}
+td{padding:10px 11px;border-bottom:1px solid var(--artifact-border-light);vertical-align:top;}
+code{font-family:"SF Mono","Consolas",monospace;font-size:12.5px;background:var(--artifact-background-mid);padding:2px 6px;border-radius:4px;}
+a.inline{color:var(--artifact-primary-brand);text-decoration:none;}a.inline:hover{text-decoration:underline;}
+.metric{font-weight:300;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:var(--artifact-primary-brand);}
+.small{font-size:13px;color:var(--artifact-text-secondary);}
+
+.shell{max-width:1080px;margin:0 auto;padding:32px 28px 60px;}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--artifact-border-light);padding-bottom:16px;margin-bottom:20px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0;}
+@media(max-width:800px){.grid,.grid3{grid-template-columns:1fr;}}
+.card h3{margin-bottom:6px;font-size:1rem;}
+.card ul{margin:0;font-size:13.5px;}
+.mini{font-size:13px;line-height:1.5;}
+.metric{font-size:1.7rem;}
+.metric-label{font-size:11.5px;color:var(--artifact-text-secondary);}
+
+@media print{
+ body{margin:0;padding:0.35in 0.5in;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+ .shell{max-width:100%!important;padding:0!important;}
+ .toc{display:none!important;}
+ .grid,.grid2,.grid3,[class*="grid"]{gap:10px!important;}
+ .card,.band,.callout{break-inside:avoid;box-shadow:none!important;border:1px solid rgba(0,0,0,0.1);}
+ section{break-inside:avoid;}
+ details{display:block!important;}
+ details>*{display:block!important;}
+ *,*::before,*::after{animation:none!important;transition:none!important;}
+ button,[role="button"]{display:none!important;}
+}
+
+</style></head><body>
+<div class="shell">
+ <div class="hdr">
+  <div><span class="eyebrow">Keep beside you · Round 1 HM Call</span>
+  <h1>Aerospike SA — Cheat Sheet</h1></div>
+  <div class="small">Debarun Dasgupta · Head of SA, APAC/Japan<br>Hybrid · Bangalore</div>
+ </div>
+
+ <div class="band" style="margin-bottom:16px">
+  <span class="eyebrow" style="color:var(--artifact-primary-brand)">Opening pitch — 60–75 sec</span>
+  <p class="mini" style="margin-bottom:0">SE, 6+ yrs owning the technical arm of enterprise sales (BrowserStack → Confluent). Last year deep in real-time data — Kafka/Flink, CDC across NoSQL + relational, low-latency mission-critical pipelines for PepsiCo, Dell. The one who takes over hard stalled engagements and wins (SE of the Quarter). Aerospike = the exact intersection I want: customer-facing technical work on the leading real-time DB. Want to go deeper on the data layer, closer to a Bangalore team.</p>
+ </div>
+
+ <div class="grid3">
+  <div class="card"><div class="metric">&lt;1ms</div><div class="metric-label">Predictable latency at scale</div></div>
+  <div class="card"><div class="metric">100K–1M+</div><div class="metric-label">TPS per node</div></div>
+  <div class="card"><div class="metric">~80%</div><div class="metric-label">Lower TCO / fewer nodes</div></div>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>HMA in one breath</h3>
+   <p class="mini" style="margin-bottom:0">Index in <b>DRAM</b>, data on <b>SSD as a raw block device</b> (bypasses filesystem) → RAM-class latency at SSD economics. Multi-threaded, shared-nothing, "fewer fatter nodes." Smart Client = <b>single hop</b> to data (no proxy). Strong consistency (CP) + XDR. ~10–20GB RAM per TB.</p>
+  </div>
+  <div class="card">
+   <h3>Aerospike 8 hook (recent)</h3>
+   <p class="mini" style="margin-bottom:0">First distributed NoSQL with <b>strict-serializable ACID transactions</b> at real-time scale (multi-record, e.g. bank transfer). <b>Multi-model:</b> key-value, document, graph. &gt;50% of revenue now from <b>AI workloads</b> (feature stores, GenAI, agentic).</p>
+  </div>
+ </div>
+
+ <div class="card" style="margin:14px 0">
+  <h3>Competitive one-liners (say the business impact)</h3>
+  <table style="margin:6px 0 0">
+   <tbody>
+   <tr><td style="width:110px"><b>Redis</b></td><td class="mini">RAM-first → sprawl + cost; single-threaded; eventual consistency; persistence pauses. Aerospike: SSD-first, up to 87% fewer nodes (Adjust 40→6), 78–87% lower infra cost, better P99. PayPal cut TCO 80%, 8M+ TPS fraud.</td></tr>
+   <tr><td><b>Cassandra</b></td><td class="mini">Eventual consistency + latency spikes under load, many nodes. Aerospike: predictable sub-ms, strong consistency, ~fraction of nodes, lower CO2/TCO.</td></tr>
+   <tr><td><b>Dynamo</b></td><td class="mini">Lower/more predictable latency + cost at scale; no lock-in (multi-cloud/hybrid/on-prem).</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>STAR stories (one word each)</h3>
+   <ul class="mini">
+    <li><b>Rescue</b> — took over stalled Kafka POC → SE of the Quarter</li>
+    <li><b>Turnaround</b> — PepsiCo trust rebuild → $3.88M; ~$2M expansion</li>
+    <li><b>Architecture</b> — CDC (Cassandra/Oracle)→Kafka→Flink→sinks</li>
+    <li><b>Scaler</b> — RFP KB (-40%), debug tools (-70%), 1000+ webinars</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>Your numbers</h3>
+   <ul class="mini">
+    <li>6+ yrs customer-facing technical / pre-sales</li>
+    <li>$3.88M investment · ~$2M expansion influenced</li>
+    <li>SE of the Quarter (Americas)</li>
+    <li>100%+ of targets FY21–24 · 1000+ webinar attendees</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="grid" style="margin-top:14px">
+  <div class="callout">
+   <span class="eyebrow">Ask them</span>
+   <ul class="mini" style="margin-bottom:0">
+    <li>India growth: BFSI, AdTech, or AI feature-store workloads?</li>
+    <li>What do your strongest SAs do differently?</li>
+    <li>First-90-day + first-year definition of success?</li>
+    <li>Where do competitive deals get won/lost — TCO, latency, consistency?</li>
+   </ul>
+  </div>
+  <div class="callout">
+   <span class="eyebrow">Honesty lines (gaps)</span>
+   <ul class="mini" style="margin-bottom:0">
+    <li>No hands-on Aerospike yet → "ramp fast, HMA I understand; spun up free tier."</li>
+    <li>Hadoop/HBase/Hive → claim Spark/Databricks; frame as complement to real-time store.</li>
+    <li>Linux → daily via cloud/K8s/Docker + pipeline debugging.</li>
+    <li>"I don't know yet, but here's how I'd find out." &gt; confident wrong.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="band" style="margin-top:16px">
+  <span class="eyebrow" style="color:var(--artifact-primary-brand)">Why Aerospike / Why leave (say warmly)</span>
+  <p class="mini" style="margin-bottom:0"><b>Why:</b> Data layer makes/breaks outcomes; Aerospike leads exactly where I want depth — sub-ms, hyperscale, now AI feature stores. Same customer-facing work I'm best at + Bangalore team/BFSI-AdTech fit. <b>Why leave:</b> Grateful run at Confluent, delivered fast; want to specialize on the DB/performance layer and build with a local in-office team. Not away from — toward.</p>
+ </div>
+
+ <p class="small" style="margin-top:14px">Close: "I'm genuinely excited — this is the technical work I love, on a platform I find compelling. What are the next steps?"</p>
+</div>
+
+<script>
+ window.GleanBridge.postMessage({actionId:'export-pdf',type:'glean-add-menu',metadata:{label:'Export as PDF',icon:'export'}});
+ window.GleanBridge.onMessage('action',function(data){if(data.actionId==='export-pdf')window.print();});
+</script>
+
+</body></html>
