@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aerospike SA — Interview Prep Playbook</title>
+<style>
+:root{
+  --artifact-background:#ffffff;--artifact-background-light:#f1f3f6;--artifact-background-mid:#e9ecf1;
+  --artifact-border-light:#e3e6ec;--artifact-border-dark:#cdd2db;--artifact-primary-brand:#3559e6;
+  --artifact-primary-highlight:#0d0f14;--artifact-primary-hover:#2442b8;--artifact-selected:#eaeefc;
+  --artifact-text-primary:#11141a;--artifact-text-secondary:#5c6470;--artifact-text-highlight:#e8eefc;
+  --artifact-positive-background:#e8f6ee;--artifact-positive-text:#11141a;--artifact-positive:#159a6a;--artifact-negative:#dc4c4c;
+}
+html[data-theme='dark']{
+  --artifact-background:#0a0b0e;--artifact-background-light:#121419;--artifact-background-mid:#181b22;
+  --artifact-border-light:#23262e;--artifact-border-dark:#343844;--artifact-primary-brand:#6a92ff;
+  --artifact-primary-highlight:#f5f7fb;--artifact-primary-hover:#88a8ff;--artifact-selected:#1a2030;
+  --artifact-text-primary:#eef0f4;--artifact-text-secondary:#9aa0ad;--artifact-text-highlight:#14213d;
+  --artifact-positive-background:#0e2a1d;--artifact-positive-text:#c8f5da;--artifact-positive:#46d39a;--artifact-negative:#ff6b6b;
+}
+*{box-sizing:border-box;}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;font-weight:400;line-height:1.6;letter-spacing:-0.005em;margin:0;background:var(--artifact-background);color:var(--artifact-text-primary);}
+.shell{max-width:1100px;margin:0 auto;padding:56px 32px 96px;}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:48px;}
+@media(max-width:860px){.layout{grid-template-columns:1fr;}.toc{position:static!important;display:none;}}
+h1,h2,h3{font-weight:400;line-height:1.05;letter-spacing:-0.02em;color:var(--artifact-text-primary);margin:0;}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:300;}
+h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:6px;}
+h3{font-size:1.2rem;font-weight:600;margin-bottom:4px;}
+p{margin:0 0 12px;}
+.eyebrow{font-family:"SF Mono","IBM Plex Mono","Consolas",monospace;font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--artifact-text-secondary);}
+.hero{border-bottom:1px solid var(--artifact-border-light);padding-bottom:40px;margin-bottom:8px;}
+.hero p.lead{font-size:1.15rem;color:var(--artifact-text-secondary);max-width:70ch;margin-top:18px;}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+.chip{font-family:"SF Mono",monospace;font-size:12px;letter-spacing:0.04em;padding:6px 12px;border:1px solid var(--artifact-border-dark);border-radius:20px;color:var(--artifact-text-secondary);}
+.toc{position:sticky;top:32px;align-self:start;}
+.toc .eyebrow{margin-bottom:14px;display:block;}
+.toc a{display:block;text-decoration:none;color:var(--artifact-text-secondary);font-size:13.5px;padding:6px 0;border-left:2px solid transparent;padding-left:12px;transition:color .2s,border-color .2s;}
+.toc a:hover,.toc a.active{color:var(--artifact-primary-brand);border-left-color:var(--artifact-primary-brand);}
+section{padding:44px 0;border-bottom:1px solid var(--artifact-border-light);scroll-margin-top:24px;}
+section:last-child{border-bottom:none;}
+.card{background:var(--artifact-background-light);border:1px solid var(--artifact-border-light);border-radius:8px;padding:22px 24px;margin:16px 0;}
+.card h3{margin-bottom:8px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr;}}
+.metric{font-weight:300;font-size:clamp(2rem,5vw,3rem);line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:var(--artifact-primary-brand);}
+.metric-label{font-size:13px;color:var(--artifact-text-secondary);margin-top:6px;}
+ul,ol{margin:8px 0 12px;padding-left:20px;}
+li{margin-bottom:7px;}
+.band{background:var(--artifact-text-highlight);color:var(--artifact-text-primary);border-radius:8px;padding:24px 26px;margin:18px 0;}
+.q{font-weight:600;color:var(--artifact-text-primary);}
+.tag{display:inline-block;font-family:"SF Mono",monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--artifact-selected);color:var(--artifact-primary-brand);margin-bottom:8px;}
+.star{border-left:3px solid var(--artifact-primary-brand);padding:2px 0 2px 18px;margin:14px 0;}
+.star b{color:var(--artifact-primary-brand);font-family:"SF Mono",monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;}
+th{font-family:"SF Mono",monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--artifact-text-secondary);text-align:left;padding:10px 12px;border-bottom:1px solid var(--artifact-border-dark);}
+td{padding:11px 12px;border-bottom:1px solid var(--artifact-border-light);vertical-align:top;}
+code{font-family:"SF Mono","Consolas",monospace;font-size:13px;background:var(--artifact-background-mid);padding:2px 6px;border-radius:4px;}
+.callout{border:1px solid var(--artifact-border-dark);border-radius:8px;padding:16px 20px;margin:14px 0;}
+.callout .eyebrow{color:var(--artifact-primary-brand);margin-bottom:6px;display:block;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;}
+@media(max-width:720px){.two-col{grid-template-columns:1fr;}}
+a.inline{color:var(--artifact-primary-brand);text-decoration:none;}
+a.inline:hover{text-decoration:underline;}
+.small{font-size:13.5px;color:var(--artifact-text-secondary);}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hero">
+    <span class="eyebrow">Interview Prep Playbook · Round 1 — Hiring Manager</span>
+    <h1>Solutions Architect<br>Aerospike · Bangalore</h1>
+    <p class="lead">A practical, conversation-focused round about your customer-facing technical journey, how you shape solutions in pre-sales, and how you partner with sales and product. This playbook arms you with the story bank, the Aerospike technical narrative, and the questions to ask — so you walk in sounding like you already do the job.</p>
+    <div class="meta-row">
+      <span class="chip">Pre-sales / technical advisory</span>
+      <span class="chip">Hybrid · 3 days Bangalore</span>
+      <span class="chip">Real-time NoSQL database</span>
+      <span class="chip">C-level + developer audiences</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc">
+      <span class="eyebrow">Contents</span>
+      <a href="#pitch">1 · Your opening pitch</a>
+      <a href="#aerospike">2 · Know Aerospike cold</a>
+      <a href="#themes">3 · The 5 themes</a>
+      <a href="#stories">4 · Your STAR story bank</a>
+      <a href="#questions">5 · Likely questions</a>
+      <a href="#why">6 · Why Aerospike / why leave</a>
+      <a href="#gaps">7 · Gaps &amp; how to handle</a>
+      <a href="#ask">8 · Questions to ask them</a>
+      <a href="#logistics">9 · Logistics &amp; close</a>
+    </nav>
+
+    <main>
+      <section id="pitch">
+        <span class="tag">Set the tone</span>
+        <h2>1 · Your 90-second opening pitch</h2>
+        <p>The HM will almost certainly open with <span class="q">"Walk me through your background."</span> This is your single most important 90 seconds — it frames everything after it. Structure: who you are → arc → why this role. Keep it tight, land the pre-sales + real-time-data overlap, and end pointing straight at Aerospike.</p>
+        <div class="band">
+          <p style="margin-bottom:0"><em>"I'm a Solutions Engineer with 6+ years owning the technical side of enterprise sales — discovery, demos, POCs, and architecture — across BrowserStack and now Confluent. For the last year I've lived in the real-time data world: designing distributed, event-driven streaming systems on Kafka and Flink, building CDC integrations across NoSQL and relational stores, and helping enterprises like PepsiCo and Dell architect low-latency, mission-critical pipelines. I'm the person who takes over the hard, stalled technical engagement and drives it to a win — that's literally how I earned SE of the Quarter. What draws me to Aerospike is that it sits at the exact intersection I care about: a customer-facing technical role, on a platform solving the hardest performance and scale problems in real-time data. I want to go deeper on the database layer itself, and do it closer to a strong Bangalore team and customers."</em></p>
+        </div>
+        <div class="callout">
+          <span class="eyebrow">Delivery tips</span>
+          <ul style="margin-bottom:0">
+            <li>Practice it out loud 3–4 times. Aim for ~75–90 seconds, conversational not recited.</li>
+            <li>End on a forward hook ("...closer to a strong Bangalore team") — it invites the next question.</li>
+            <li>Have one number ready to drop: <code>$3.88M</code> engagement saved, <code>~$2M</code> expansion influenced, <code>SE of the Quarter</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="aerospike">
+        <span class="tag">Do your homework</span>
+        <h2>2 · Know Aerospike cold</h2>
+        <p>A Solutions Architect is a product's technical evangelist. Showing genuine, specific understanding of <em>why</em> Aerospike wins is the fastest way to build credibility with the HM. Here's the narrative that matters.</p>
+
+        <h3>The one-line story</h3>
+        <p>Aerospike is a distributed, real-time NoSQL database that delivers <span class="q">sub-millisecond latency at millions of transactions per second</span>, at a fraction of the total cost of ownership of alternatives — powering mission-critical, always-on workloads from edge to core to cloud.</p>
+
+        <div class="grid3">
+          <div class="card"><div class="metric">100K–1M+</div><div class="metric-label">TPS per node, even under heavy write load</div></div>
+          <div class="card"><div class="metric">&lt;1 ms</div><div class="metric-label">Predictable read/write latency at scale</div></div>
+          <div class="card"><div class="metric">up to 80%</div><div class="metric-label">Lower TCO / fewer nodes vs. RAM-first stores</div></div>
+        </div>
+
+        <h3>The secret sauce — Hybrid Memory Architecture (HMA)</h3>
+        <p>This is the concept to be able to explain in your own words. It's the answer to almost every "why Aerospike" question.</p>
+        <ul>
+          <li><b>Indexes in DRAM, data on SSD/flash.</b> Keeping only the primary index in memory (roughly 10–20 GB of RAM per TB of data) means you get near-RAM speed without paying to hold the whole dataset in RAM. That's the cost story.</li>
+          <li><b>Raw device access.</b> Aerospike bypasses the OS filesystem and treats SSDs as raw block devices with a custom log-structured layout — that's how it hits near-RAM latency on flash and avoids filesystem overhead.</li>
+          <li><b>Shared-nothing, multi-threaded, "fewer fatter nodes."</b> Each node operates independently and exploits multi-core CPUs, so it scales up <em>and</em> out. Fewer nodes → lower TCO, easier ops, higher reliability.</li>
+          <li><b>Smart Client — single hop to data.</b> Clients know where each record lives (4096 partitions, consistent hashing), so there's no proxy hop. Big latency win vs. proxy-based clusters.</li>
+          <li><b>Strong consistency + XDR.</b> Optional strong consistency and built-in Cross-Datacenter Replication for geo-distributed, always-on deployments.</li>
+        </ul>
+        <div class="callout">
+          <span class="eyebrow">Say it simply</span>
+          <p style="margin-bottom:0">"Redis keeps everything in RAM, so it gets expensive fast and sprawls to dozens of nodes. Cassandra scales but is eventually consistent and gets latency-spiky. Aerospike's bet is: put the index in memory and the data on SSD accessed as a raw device — you get RAM-class latency at SSD economics, on a handful of nodes." That single sentence shows you get the market.</p>
+        </div>
+
+        <h3>Where it's used (map your demos to these)</h3>
+        <div class="two-col">
+          <ul>
+            <li><b>Fraud detection</b> — real-time decisioning on transactions</li>
+            <li><b>Real-time bidding (AdTech)</b> — bid in &lt;10 ms at massive scale</li>
+            <li><b>Recommendation engines</b> — low-latency lookups</li>
+          </ul>
+          <ul>
+            <li><b>Customer 360 / profile stores</b> — unified real-time profiles</li>
+            <li><b>ML/AI feature stores</b> — online features for inference (their big current push, incl. GenAI &amp; agentic AI)</li>
+            <li><b>Digital payments &amp; identity</b> — always-on, low TCO</li>
+          </ul>
+        </div>
+        <p class="small">Marquee customers to name-drop naturally: PayPal, Barclays, HDFC Bank, DBS Bank, Airtel, Adobe, Criteo, The Trade Desk, Sony, Wayfair, Experian. Note the heavy <b>India/BFSI + AdTech</b> presence — relevant to the Bangalore territory.</p>
+
+        <h3>Competitive quick-reference</h3>
+        <table>
+          <thead><tr><th>vs.</th><th>Aerospike's angle</th></tr></thead>
+          <tbody>
+            <tr><td>Redis</td><td>SSD-first vs RAM-first → up to ~80% fewer nodes / lower TCO at scale; strong consistency; built-in clustering &amp; XDR vs. bolt-on.</td></tr>
+            <tr><td>Cassandra</td><td>Predictable sub-ms latency &amp; strong consistency vs. eventual consistency and latency spikes under load; far fewer nodes.</td></tr>
+            <tr><td>MongoDB</td><td>Performance predictability on SSD, works as cache <em>and</em> persistent store, better at extreme scale key-value/real-time.</td></tr>
+            <tr><td>DynamoDB</td><td>Lower, more predictable latency &amp; cost at scale; multi-cloud / hybrid / on-prem freedom (no lock-in).</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="themes">
+        <span class="tag">What they're really assessing</span>
+        <h2>3 · The five themes — decoded</h2>
+        <p>From the prep guide they sent, here's what each theme is actually testing and the one message to land on each.</p>
+
+        <div class="card">
+          <h3>1 · Customer engagement &amp; pre-sales</h3>
+          <p class="small">Testing: can you run discovery, translate tech → business value, and own technical validation?</p>
+          <p style="margin-bottom:0"><b>Land this:</b> You own the technical thread of a deal end-to-end and speak both to developers and to the CFO/VP. Use PepsiCo / the SE-of-the-Quarter takeover as proof.</p>
+        </div>
+        <div class="card">
+          <h3>2 · Solution architecture &amp; tech depth</h3>
+          <p class="small">Testing: how you reason about scalability, latency, availability, data flow, and use-case-to-tech fit.</p>
+          <p style="margin-bottom:0"><b>Land this:</b> You design for constraints — throughput, latency SLAs, consistency trade-offs. Bring your Kafka/Flink/CDC architecture and be ready to whiteboard a data flow.</p>
+        </div>
+        <div class="card">
+          <h3>3 · Databases &amp; workloads</h3>
+          <p class="small">Testing: genuine data-platform perspective, not product trivia — NoSQL vs relational trade-offs.</p>
+          <p style="margin-bottom:0"><b>Land this:</b> You've integrated NoSQL (Cassandra) and relational (Oracle) via CDC and understand when each fits. Then connect it to why HMA is compelling. Be honest about depth (see Gaps).</p>
+        </div>
+        <div class="card">
+          <h3>4 · Working with sales, product &amp; field</h3>
+          <p class="small">Testing: cross-functional partnering, feeding the field back to product, enablement.</p>
+          <p style="margin-bottom:0"><b>Land this:</b> You partner with AEs on deal strategy, log customer feedback into product, and enable teams via workshops/webinars (1000+ attendees) — a great fit for Aerospike's Meetups / "Beer &amp; Curry" / hackathon culture.</p>
+        </div>
+        <div class="card">
+          <h3>5 · Real-world constraints &amp; priorities</h3>
+          <p class="small">Testing: how you juggle multiple customers, navigate technical uncertainty, set expectations.</p>
+          <p style="margin-bottom:0"><b>Land this:</b> You prioritize by deal impact and risk, communicate honestly about what's proven vs. unknown, and keep customers moving. The mid-project takeover story is perfect here too.</p>
+        </div>
+      </section>
+
+      <section id="stories">
+        <span class="tag">Your ammunition</span>
+        <h2>4 · Your STAR story bank</h2>
+        <p>Have these four rehearsed. Each is reusable across multiple themes. Keep Situation/Task short; spend your words on Action and Result.</p>
+
+        <div class="star">
+          <p><b>Story A · The rescue</b> — ownership, pressure, technical ramp (themes 1, 5)</p>
+          <p><b>S/T:</b> A senior engineer exited mid-project on a high-value enterprise Kafka engagement; the POC was at risk. <b>A:</b> Rapidly ramped on the distributed streaming stack, rebuilt the technical plan, re-engaged stakeholders, and drove the POC hands-on. <b>R:</b> Delivered technical success and earned <b>SE of the Quarter across the Americas</b>.</p>
+        </div>
+        <div class="star">
+          <p><b>Story B · The turnaround</b> — stakeholder trust, business value (themes 1, 4)</p>
+          <p><b>S/T:</b> Took over a critical PepsiCo implementation after a senior engineer's departure; confidence was shaken. <b>A:</b> Rebuilt trust, executed against a mutual success plan, aligned architecture to business outcomes. <b>R:</b> Contributed to securing a <b>$3.88M enterprise investment</b>; influenced <b>~$2M</b> in expansion.</p>
+        </div>
+        <div class="star">
+          <p><b>Story C · The architecture</b> — solution design, data depth (themes 2, 3)</p>
+          <p><b>S/T:</b> Enterprise customer needed real-time sync across heterogeneous systems. <b>A:</b> Designed an event-driven architecture — CDC from source DBs (Cassandra/Oracle) → Kafka → Flink transformations → downstream sinks — reasoning about throughput, latency, and consistency. <b>R:</b> Solved the real-time synchronization problem and became the customer's primary technical advisor.</p>
+        </div>
+        <div class="star">
+          <p><b>Story D · The scaler</b> — enablement, patterns, cross-functional (themes 4, 5)</p>
+          <p><b>S/T:</b> Repetitive technical questions were slowing the team; demos weren't reusable. <b>A:</b> Built a centralized RFP/RFI knowledge base and reusable demo pipelines; ran webinars to 1000+ and trained SEs. <b>R:</b> Cut response time 40%, debugging time 70%+, and scaled the team's technical output — exactly the "standardize &amp; scale" instinct the JD asks for.</p>
+        </div>
+      </section>
+
+      <section id="questions">
+        <span class="tag">Rehearse the answers</span>
+        <h2>5 · Likely questions &amp; how to attack them</h2>
+
+        <div class="card"><p class="q">"How do you run a technical discovery call?"</p><p style="margin-bottom:0">Frame: understand the business goal first, then current architecture, then the pain (latency? cost? scale? reliability?), quantify it, and map requirements to a solution. Mention documenting success criteria up front so the POC has a clear finish line.</p></div>
+        <div class="card"><p class="q">"How do you translate technical capability into business value?"</p><p style="margin-bottom:0">Anchor to outcomes the buyer owns — revenue, risk, cost, time-to-market. Example: "I don't sell 'sub-ms latency'; I sell 'you catch fraud before the transaction clears' or '80% fewer servers to run the same workload.'"</p></div>
+        <div class="card"><p class="q">"Walk me through an architecture you designed."</p><p style="margin-bottom:0">Use Story C. Draw the data flow. Call out the decision points: why CDC, why Flink for transforms, how you handled throughput/latency/consistency trade-offs. Then bridge: "this is why I'm excited about the DB layer specifically."</p></div>
+        <div class="card"><p class="q">"When would you pick a NoSQL key-value store over a relational DB?"</p><p style="margin-bottom:0">High-throughput, low-latency, simple access patterns at massive scale (profile stores, feature stores, RTB, fraud) → key-value like Aerospike. Complex joins, ad-hoc analytics, strong relational integrity → relational. Show you reason from access patterns and SLAs.</p></div>
+        <div class="card"><p class="q">"How do you handle a POC that's going sideways / technical uncertainty?"</p><p style="margin-bottom:0">Use Story A. Be honest with the customer about what's proven vs. unknown, de-risk the biggest unknown first, timebox spikes, and pull in engineering early. Set expectations rather than over-promising.</p></div>
+        <div class="card"><p class="q">"How do you work with an Account Executive?"</p><p style="margin-bottom:0">Partner, not order-taker: shared account plan, you own technical strategy &amp; risk, they own commercial. You surface technical champions and blockers early; you protect credibility by never over-claiming.</p></div>
+        <div class="card"><p class="q">"How do you feed customer needs back to product?"</p><p style="margin-bottom:0">You log field requirements systematically and translate them into patterns ("three customers all need X") so product hears signal, not anecdotes — tie to your instinct for productizing common integration patterns.</p></div>
+        <div class="card"><p class="q">"Tell me about a time you juggled competing customer demands."</p><p style="margin-bottom:0">Prioritize by deal impact × risk × strategic value; communicate trade-offs transparently; automate/reuse to buy capacity (Story D).</p></div>
+      </section>
+
+      <section id="why">
+        <span class="tag">The pivotal answers</span>
+        <h2>6 · "Why Aerospike?" &amp; "Why leave Confluent?"</h2>
+        <div class="band">
+          <p><b>Why Aerospike:</b> <em>"I've spent the last year in real-time data and I keep hitting the same truth — the data layer makes or breaks the outcome. Aerospike is the leader exactly where I want to go deeper: mission-critical, sub-ms, hyperscale, and now powering AI feature stores. It's the same customer-facing technical work I'm strongest at, on a platform with a genuinely differentiated architecture. And the Bangalore team and BFSI/AdTech customer base here are a strong fit for me."</em></p>
+          <p style="margin-bottom:0"><b>Why leave Confluent (handle gracefully):</b> <em>"I've had a great run at Confluent and I'm grateful for it — I ramped fast and delivered. What I'm looking for is to go a level deeper on the database and performance layer, and to build closer to a local team in an in-office setting again. This role is a sharper fit for where I want to grow, not a move away from something."</em></p>
+        </div>
+        <p class="small">Keep the "why leave" positive and forward-looking. Never criticize Confluent. If pushed on tenure (you joined Confluent 06/2025), be honest: the opportunity to specialize in the data layer and be part of a local Bangalore team was compelling enough to act on.</p>
+      </section>
+
+      <section id="gaps">
+        <span class="tag">Turn weaknesses into honesty</span>
+        <h2>7 · Gaps &amp; how to handle them</h2>
+        <p>Don't bluff a database company on internals. The winning move is honest confidence + fast-learner evidence.</p>
+        <table>
+          <thead><tr><th>Potential gap</th><th>How to handle it</th></tr></thead>
+          <tbody>
+            <tr><td>No hands-on <b>Aerospike</b></td><td>"I haven't run Aerospike in production, but I understand the HMA model and where it wins. I ramp fast — I took over a distributed-streaming POC cold and drove it to SE of the Quarter. I'd expect to be demo-ready quickly." Consider spinning up the free tier before the next round.</td></tr>
+            <tr><td><b>Hadoop ecosystem</b> (HBase, Hive, Impala, Spark)</td><td>Claim what's real: Spark/Databricks exposure. For the rest: "I understand the ecosystem's role in batch/analytics and how a real-time store like Aerospike complements a lakehouse — I'd close any specific gaps quickly."</td></tr>
+            <tr><td><b>Linux</b> depth (a "must")</td><td>Emphasize daily Linux via cloud, Docker, Kubernetes, and debugging production pipelines. If asked deep sysadmin/tuning, be honest about level but show you operate comfortably in Linux environments.</td></tr>
+            <tr><td>Deep <b>DB internals</b> (storage engines, indexing)</td><td>Show you reason about the right things — latency, throughput, consistency, partitioning, TCO. That architect-level reasoning matters more than reciting B-tree internals for a pre-sales role.</td></tr>
+            <tr><td><b>Tenure</b> at Confluent</td><td>See section 6 — frame as a deliberate move to specialize, not restlessness.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout"><span class="eyebrow">Golden rule</span><p style="margin-bottom:0">"I don't know that yet, but here's how I'd find out" beats a confident wrong answer every time — especially with a technical hiring manager.</p></div>
+      </section>
+
+      <section id="ask">
+        <span class="tag">Interview them back</span>
+        <h2>8 · Smart questions to ask the HM</h2>
+        <p>Great questions signal seniority and genuine interest. Pick 3–4 that fit the flow.</p>
+        <div class="grid2">
+          <div class="card"><p style="margin-bottom:0">"How is the SA team structured in India, and how do SAs split time across the deal cycle vs. enablement and content?"</p></div>
+          <div class="card"><p style="margin-bottom:0">"What do the strongest SAs on your team do differently?"</p></div>
+          <div class="card"><p style="margin-bottom:0">"Which use cases and verticals are driving the most growth in the India market right now — is it BFSI, AdTech, or the newer AI feature-store workloads?"</p></div>
+          <div class="card"><p style="margin-bottom:0">"How does the SA team partner with product? How much of the field feedback actually shapes the roadmap?"</p></div>
+          <div class="card"><p style="margin-bottom:0">"What does success look like in the first 90 days and first year in this role?"</p></div>
+          <div class="card"><p style="margin-bottom:0">"Where do most competitive deals get won or lost — is it on TCO, latency, consistency, or something else?"</p></div>
+        </div>
+      </section>
+
+      <section id="logistics">
+        <span class="tag">Land it</span>
+        <h2>9 · Logistics &amp; the close</h2>
+        <ul>
+          <li><b>Hybrid is a feature, not a bug.</b> Proactively signal you're comfortable with 3 days/week in the Bangalore office and see it as a plus after years remote — it removes any doubt.</li>
+          <li><b>Travel:</b> the JD mentions up to 30%. Confirm you're open to it.</li>
+          <li><b>Do 15 minutes of pre-call homework:</b> skim Aerospike's site, one recent blog (feature store / AI), and the HM's LinkedIn. Reference one specific thing naturally.</li>
+          <li><b>Have your questions and 2–3 numbers written down</b> in front of you (it's a call — use your notes).</li>
+          <li><b>Close intentionally:</b> "I'm genuinely excited about this — it's the pre-sales technical work I love, on a platform I find technically compelling. What are the next steps?"</li>
+        </ul>
+        <div class="band">
+          <p style="margin-bottom:0"><b>One-line summary of your fit:</b> <em>"A proven customer-facing technical engineer who owns hard engagements end-to-end, thinks in real-time data architectures, and scales teams through enablement — now looking to specialize in the data layer with the market leader, in Bangalore."</em></p>
+        </div>
+        <p class="small">Good luck, Siddhartha — you've got the profile for this. Walk in, be honest about the gaps, and let the ownership stories do the work.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+  const links=document.querySelectorAll('.toc a');const secs=[...document.querySelectorAll('section')];
+  const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-20% 0px -70% 0px'});
+  secs.forEach(s=>obs.observe(s));
+  links.forEach(l=>l.addEventListener('click',ev=>{ev.preventDefault();document.querySelector(l.getAttribute('href')).scrollIntoView({behavior:'smooth'});}));
+
+  window.GleanBridge.postMessage({actionId:'export-pdf',type:'glean-add-menu',metadata:{label:'Export as PDF',icon:'export'}});
+  window.GleanBridge.onMessage('action',function(data){if(data.actionId==='export-pdf')window.print();});
+  function prepareChartsForPrint(){document.querySelectorAll('[_echarts_instance_]').forEach(function(el){var chart=echarts.getInstanceByDom(el);if(!chart)return;var img=new Image();img.src=chart.getDataURL({type:'png',pixelRatio:2});img.className='print-chart-img';img.style.cssText='width:100%;height:100%;object-fit:contain;position:absolute;top:0;left:0;z-index:10;';el.dataset.prevPosition=el.style.position;el.style.position='relative';el.appendChild(img);});}
+  function cleanUpAfterPrint(){document.querySelectorAll('[_echarts_instance_]').forEach(function(el){var img=el.querySelector('.print-chart-img');if(!img)return;img.remove();el.style.position=el.dataset.prevPosition||'';delete el.dataset.prevPosition;});}
+  window.addEventListener('beforeprint',prepareChartsForPrint);
+  window.addEventListener('afterprint',cleanUpAfterPrint);
+</script>
+<style>
+@media print{
+  body{margin:0;padding:0.4in 0.6in;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .shell{max-width:100%!important;padding:0!important;}
+  .layout{grid-template-columns:1fr!important;}
+  .toc{display:none!important;}
+  section{break-inside:avoid;margin-bottom:16px!important;border-bottom:1px solid rgba(0,0,0,0.08);}
+  .card,.band,.callout,.star{break-inside:avoid;box-shadow:none!important;}
+  table,thead{break-inside:avoid;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+}
+</style>
+</body>
+</html>
