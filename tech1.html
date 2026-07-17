@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aerospike SA — Technical Round 1 Study Guide</title>
+<style>
+:root{
+ --artifact-background:#ffffff;--artifact-background-light:#f1f3f6;--artifact-background-mid:#e9ecf1;
+ --artifact-border-light:#e3e6ec;--artifact-border-dark:#cdd2db;--artifact-primary-brand:#3559e6;
+ --artifact-primary-highlight:#0d0f14;--artifact-primary-hover:#2442b8;--artifact-selected:#eaeefc;
+ --artifact-text-primary:#11141a;--artifact-text-secondary:#5c6470;--artifact-text-highlight:#e8eefc;
+ --artifact-positive-background:#e8f6ee;--artifact-positive:#159a6a;--artifact-negative:#dc4c4c;
+}
+html[data-theme='dark']{
+ --artifact-background:#0a0b0e;--artifact-background-light:#121419;--artifact-background-mid:#181b22;
+ --artifact-border-light:#23262e;--artifact-border-dark:#343844;--artifact-primary-brand:#6a92ff;
+ --artifact-primary-highlight:#f5f7fb;--artifact-primary-hover:#88a8ff;--artifact-selected:#1a2030;
+ --artifact-text-primary:#eef0f4;--artifact-text-secondary:#9aa0ad;--artifact-text-highlight:#14213d;
+ --artifact-positive-background:#0e2a1d;--artifact-positive:#46d39a;--artifact-negative:#ff6b6b;
+}
+*{box-sizing:border-box;}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62;letter-spacing:-0.005em;margin:0;background:var(--artifact-background);color:var(--artifact-text-primary);}
+.shell{max-width:1120px;margin:0 auto;padding:52px 30px 90px;}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:46px;}
+@media(max-width:900px){.layout{grid-template-columns:1fr;}.toc{display:none;}}
+h1,h2,h3{font-weight:400;line-height:1.06;letter-spacing:-0.02em;margin:0;}
+h1{font-size:clamp(2.2rem,5.5vw,3.7rem);font-weight:300;}
+h2{font-size:clamp(1.5rem,3.2vw,2.3rem);margin-bottom:4px;}
+h3{font-size:1.18rem;font-weight:600;margin:18px 0 6px;}
+h4{font-size:1rem;font-weight:600;margin:14px 0 4px;}
+p{margin:0 0 12px;}
+.eyebrow{font-family:"SF Mono","IBM Plex Mono","Consolas",monospace;font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--artifact-text-secondary);}
+.hero{border-bottom:1px solid var(--artifact-border-light);padding-bottom:32px;margin-bottom:6px;}
+.hero .lead{color:var(--artifact-text-secondary);font-size:1.1rem;max-width:72ch;margin-top:16px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.chip{font-family:"SF Mono",monospace;font-size:11.5px;padding:5px 11px;border:1px solid var(--artifact-border-dark);border-radius:20px;color:var(--artifact-text-secondary);}
+.toc{position:sticky;top:30px;align-self:start;}
+.toc .eyebrow{display:block;margin-bottom:12px;}
+.toc a{display:block;text-decoration:none;color:var(--artifact-text-secondary);font-size:13px;padding:5px 0 5px 12px;border-left:2px solid transparent;transition:.2s;}
+.toc a:hover,.toc a.active{color:var(--artifact-primary-brand);border-left-color:var(--artifact-primary-brand);}
+section{padding:40px 0;border-bottom:1px solid var(--artifact-border-light);scroll-margin-top:20px;}
+section:last-child{border-bottom:none;}
+.tag{display:inline-block;font-family:"SF Mono",monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--artifact-selected);color:var(--artifact-primary-brand);margin-bottom:10px;}
+.card{background:var(--artifact-background-light);border:1px solid var(--artifact-border-light);border-radius:8px;padding:18px 20px;margin:14px 0;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:760px){.grid2{grid-template-columns:1fr;}}
+.band{background:var(--artifact-text-highlight);color:var(--artifact-text-primary);border-radius:8px;padding:18px 22px;margin:16px 0;}
+.band .eyebrow{color:var(--artifact-primary-brand);display:block;margin-bottom:6px;}
+.callout{border:1px solid var(--artifact-border-dark);border-radius:8px;padding:14px 18px;margin:14px 0;}
+.callout .eyebrow{color:var(--artifact-primary-brand);display:block;margin-bottom:6px;}
+ul,ol{margin:8px 0 12px;padding-left:20px;}li{margin-bottom:6px;}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+th{font-family:"SF Mono",monospace;font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--artifact-text-secondary);text-align:left;padding:10px 12px;border-bottom:1px solid var(--artifact-border-dark);}
+td{padding:11px 12px;border-bottom:1px solid var(--artifact-border-light);vertical-align:top;}
+code{font-family:"SF Mono","Consolas",monospace;font-size:13px;background:var(--artifact-background-mid);padding:2px 6px;border-radius:4px;}
+.flow{font-family:"SF Mono","Consolas",monospace;font-size:13px;background:var(--artifact-background-mid);border:1px solid var(--artifact-border-light);border-radius:8px;padding:14px 16px;overflow:auto;line-height:1.8;}
+.q{font-weight:600;color:var(--artifact-text-primary);}
+.small{font-size:13.5px;color:var(--artifact-text-secondary);}
+.star b{color:var(--artifact-primary-brand);font-family:"SF Mono",monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;}
+.star{border-left:3px solid var(--artifact-primary-brand);padding:2px 0 2px 18px;margin:14px 0;}
+details{border:1px solid var(--artifact-border-light);border-radius:8px;padding:2px 16px;margin:10px 0;background:var(--artifact-background-light);}
+summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;}
+summary::-webkit-details-marker{display:none;}
+summary::before{content:"> ";color:var(--artifact-primary-brand);}
+details[open] summary::before{content:"v ";}
+@media print{
+ body{margin:0;padding:0.4in 0.55in;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+ .shell{max-width:100%!important;padding:0!important;}.layout{grid-template-columns:1fr!important;}.toc{display:none!important;}
+ section{break-inside:avoid;}.card,.band,.callout,details,table,.flow,.star{break-inside:avoid;box-shadow:none!important;}
+ details>*{display:block!important;}
+ *,*::before,*::after{animation:none!important;transition:none!important;}button,[role="button"]{display:none!important;}
+}</style></head><body>
+<div class="shell">
+ <div class="hero">
+  <span class="eyebrow">Technical Round 1 · Solution Design &amp; Platform Foundations</span>
+  <h1>Technical Deep-Dive Prep</h1>
+  <p class="lead">Peer-level technical round with Liang Chen (Senior SA, Singapore), Jul 21 · 12:00-1:00pm. This is an experience-based conversation about how you design solutions, reason about data platforms and cloud, and apply technology to business problems. Below: the five themes decoded to real depth, a discovery framework and APAC strategy for your two flagged gaps, technical STAR stories, and whiteboard-ready reference architectures.</p>
+  <div class="chips">
+   <span class="chip">Peer-technical (not gatekept)</span><span class="chip">Design reasoning</span>
+   <span class="chip">Whiteboard-ready</span><span class="chip">OLTP vs OLAP</span>
+   <span class="chip">Streaming &amp; CDC</span><span class="chip">Cloud &amp; ops</span>
+  </div>
+ </div>
+ <div class="layout">
+  <nav class="toc">
+   <span class="eyebrow">Contents</span>
+   <a href="#room">0 · Read the room</a>
+   <a href="#gaps">0b · Your two flagged gaps</a>
+   <a href="#t1">1 · Databases &amp; workloads</a>
+   <a href="#t2">2 · Real-time &amp; streaming</a>
+   <a href="#t3">3 · Cloud, deploy &amp; ops</a>
+   <a href="#t4">4 · Hands-on &amp; PoCs</a>
+   <a href="#t5">5 · Pre-sales cross-functional</a>
+   <a href="#arch">6 · Whiteboard architectures</a>
+   <a href="#star">7 · Technical STAR stories</a>
+   <a href="#discovery">8 · Discovery framework</a>
+   <a href="#ask">9 · Questions to ask Liang</a>
+   <a href="#drill">10 · Rapid-fire drill</a>
+  </nav>
+  <main>
+
+  <section id="room">
+   <span class="tag">Mindset</span>
+   <h2>0 · Read the room — a peer technical round</h2>
+   <p>Liang is a <b>Senior SA</b>, so this is a peer talking shop, not an interrogation. He wants to feel: <em>"I could hand this person a customer and trust the architecture they'd draw."</em> Three things win here:</p>
+   <ul>
+    <li><b>Reason out loud.</b> He cares more about <em>how</em> you arrive at a design — the trade-offs you weigh — than a memorized "right answer." Narrate your thinking.</li>
+    <li><b>Be concrete.</b> Pull from real systems you've built (Kafka/Flink/CDC, AWS/Azure, K8s). Specifics beat generalities every time with a fellow engineer.</li>
+    <li><b>Bridge tech to business.</b> Every design choice should tie back to a customer outcome — latency SLA, cost, reliability. That's the SA muscle.</li>
+   </ul>
+   <div class="callout"><span class="eyebrow">Honesty still wins</span><p style="margin-bottom:0">If he goes deeper than your knowledge (e.g. Aerospike internals, a Hadoop tool), say what you know, then "here's how I'd figure out the rest." A senior engineer respects that far more than bluffing — and you already know it works from Round 1.</p></div>
+  </section>
+
+  <section id="gaps">
+   <span class="tag">Address proactively</span>
+   <h2>0b · Turning your two flagged concerns into strengths</h2>
+   <div class="grid2">
+    <div class="card">
+     <h3>Gap 1 · APAC / India customer experience</h3>
+     <p class="small">Your accounts so far skew US/Americas. Don't hide it — reframe it.</p>
+     <ul class="small" style="margin-bottom:0">
+      <li><b>Show you've done the homework.</b> Aerospike's marquee APAC/India logos are exactly your target world: <b>HDFC Bank, DBS Bank, Airtel, Grab, Sony</b> — BFSI, telco, gaming, AdTech. Name them and the use cases (fraud, real-time payments, profile stores).</li>
+      <li><b>Transfer, don't restart.</b> "Enterprise technical selling transfers — discovery, architecture, trust-building are universal. What I'll ramp on is regional nuance: procurement styles, on-prem vs cloud preferences in BFSI, data-residency rules (RBI/MAS)." Naming <b>data-residency/regulatory</b> awareness signals maturity.</li>
+      <li><b>Local advantage.</b> You're Bangalore-based and joining a local team — you'll build that muscle fast, in-region, with Liang and Debarun's coaching.</li>
+     </ul>
+    </div>
+    <div class="card">
+     <h3>Gap 2 · Navigating discovery</h3>
+     <p class="small">Flagged in Round 1 — so come in with a visible, repeatable method (section 8).</p>
+     <ul class="small" style="margin-bottom:0">
+      <li><b>Have a framework you can name.</b> Walk Liang through a structured discovery flow (business goal, current state, pain, quantify, success criteria). Having a <em>named method</em> is the fix for "navigating discovery."</li>
+      <li><b>Lead with questions, not pitches.</b> The discovery skill is disciplined curiosity: ask about workload shape, SLAs, data volumes, growth, and cost pain before proposing anything.</li>
+      <li><b>Anchor on the finish line.</b> Always co-define success criteria up front so evaluations don't drift — that single habit reads as discovery maturity.</li>
+     </ul>
+    </div>
+   </div>
+   <div class="band"><span class="eyebrow">Say it early</span><p style="margin-bottom:0">If it comes up: "I know two areas I'm intentionally leveling up — regional APAC/BFSI nuance and sharpening a repeatable discovery method. Here's exactly how I'm approaching both." Owning it turns a concern into evidence of self-awareness.</p></div>
+  </section>
+
+  <section id="t1">
+   <span class="tag">Theme 1</span>
+   <h2>1 · Databases, workloads &amp; architecture choices</h2>
+   <h3>OLTP vs OLAP — the first fork</h3>
+   <table>
+    <thead><tr><th></th><th>OLTP (transactional)</th><th>OLAP (analytical)</th></tr></thead>
+    <tbody>
+     <tr><td><b>Pattern</b></td><td>Many small reads/writes by key, real-time</td><td>Few large scans/aggregations over history</td></tr>
+     <tr><td><b>Latency</b></td><td>Sub-ms to low ms, high concurrency</td><td>Seconds to minutes, throughput-oriented</td></tr>
+     <tr><td><b>Examples</b></td><td>Fraud check, profile lookup, RTB, payments</td><td>BI dashboards, reporting, ML training</td></tr>
+     <tr><td><b>Tech</b></td><td>Aerospike, Redis, Cassandra, RDBMS</td><td>Snowflake, BigQuery, Databricks, warehouses</td></tr>
+    </tbody>
+   </table>
+   <p class="small">Aerospike is the <b>real-time operational (OLTP)</b> layer — the serving/decisioning store. It <em>complements</em> a lakehouse: operational data lands and serves in Aerospike, then flows to the warehouse for batch analytics. Know this boundary cold — it prevents you from mis-positioning it as an analytics engine.</p>
+
+   <h3>Relational vs NoSQL — reason from access patterns</h3>
+   <ul>
+    <li><b>Relational:</b> complex joins, ad-hoc queries, strong schema/integrity, moderate scale. Pick when relationships and flexible querying dominate.</li>
+    <li><b>NoSQL key-value (Aerospike):</b> known key-based access, extreme throughput, predictable low latency, huge scale. Pick for profile/feature stores, RTB, fraud.</li>
+    <li><b>The nuance to raise:</b> Aerospike 8's strict-serializable ACID means you no longer have to abandon multi-record consistency to get NoSQL speed — collapsing the classic trade-off.</li>
+   </ul>
+
+   <h3>Data models, indexing &amp; access patterns → performance</h3>
+   <ul>
+    <li><b>Model to the query.</b> In NoSQL you design around access patterns, not normalization. Denormalize/embed for single-hop reads; know your hot keys.</li>
+    <li><b>Indexing:</b> Aerospike keeps the <b>primary index in DRAM</b> (~64 bytes/key; 1B keys ~ 64GB) for single-hop lookups; <b>secondary indexes</b> (also parallelized) enable value-based queries but cost memory/write overhead — use deliberately.</li>
+    <li><b>Access patterns drive storage engine:</b> all-in-memory for the hottest/smallest data, hybrid (index in RAM, data on SSD) for large low-latency sets, all-flash for the biggest/cost-sensitive.</li>
+   </ul>
+  </section>
+
+  <section id="t2">
+   <span class="tag">Theme 2 · your home turf</span>
+   <h2>2 · Real-time systems, streaming &amp; data flow</h2>
+   <p>This is your strongest theme — lead with confidence. You've built exactly these systems at Confluent.</p>
+   <h3>Event-driven &amp; streaming fundamentals</h3>
+   <ul>
+    <li><b>Event-driven architecture:</b> services react to events (facts) rather than polling; decoupled producers/consumers via a log (Kafka). Enables real-time, scalable, resilient systems.</li>
+    <li><b>CDC (Change Data Capture):</b> stream row-level changes out of source DBs (via transaction log) instead of dual-writes — the clean way to sync operational data in real time. You've done this across Cassandra and Oracle.</li>
+    <li><b>Stream processing (Flink):</b> stateful transformations, joins, windowing, exactly-once. Where enrichment/aggregation happens in-flight.</li>
+   </ul>
+   <h3>How data flows across systems (the picture in your head)</h3>
+   <div class="flow">Source DBs / apps --(CDC)--> Kafka --(Flink transform/enrich/join)--> serving store (Aerospike) --> app / decisioning<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\_ Kafka --> warehouse/lakehouse (batch analytics)</div>
+   <p class="small">Aerospike fits as the <b>real-time serving layer</b> at the end of the pipeline, and connects to Kafka natively via <b>CDC / change notifications</b> — it can be a source or sink. That's your natural bridge: "I've built the streaming pipeline; Aerospike is the sub-ms store that serves the result."</p>
+   <h3>Use cases — be ready to design any of these</h3>
+   <div class="grid2">
+    <div class="card"><h4>Fraud detection</h4><p class="small" style="margin-bottom:0">Enrich a transaction with history + device + behavioral features in &lt;50ms; multi-step lookups against a feature store. Needs predictable P99 (tail latency compounds across the chain).</p></div>
+    <div class="card"><h4>Personalization / recommendations</h4><p class="small" style="margin-bottom:0">Real-time profile + session context + content signals; low-latency reads at high concurrency; often a feature store feeding an ML model.</p></div>
+    <div class="card"><h4>Operational analytics</h4><p class="small" style="margin-bottom:0">Real-time counters/aggregates on live events (dashboards, alerting) — streaming aggregation into a fast store.</p></div>
+    <div class="card"><h4>Real-time bidding</h4><p class="small" style="margin-bottom:0">Dozens of parallel reads, decision in &lt;10ms, massive TPS. The canonical Aerospike + streaming use case.</p></div>
+   </div>
+  </section>
+
+  <section id="t3">
+   <span class="tag">Theme 3</span>
+   <h2>3 · Cloud, deployment &amp; operational context</h2>
+   <h3>Deployment models</h3>
+   <ul>
+    <li><b>Self-managed</b> (VMs/bare metal), <b>containerized/Kubernetes</b> (Aerospike Kubernetes Operator), <b>cloud managed</b>, and <b>hybrid/multi-cloud</b>. Aerospike runs edge-to-core-to-cloud, no lock-in — a selling point vs. DynamoDB.</li>
+    <li><b>Storage-engine choice per namespace:</b> in-memory, hybrid (index in DRAM/data on SSD), all-flash, or cloud block storage (NVMe) — tune for performance vs cost.</li>
+   </ul>
+   <h3>Scaling</h3>
+   <ul>
+    <li><b>Vertical ("fewer fatter nodes")</b> — Aerospike's multi-threaded engine exploits big multi-core, NVMe boxes, so you scale up before out. Fewer nodes = lower TCO/ops.</li>
+    <li><b>Horizontal</b> — shared-nothing, auto-sharding into 4096 partitions, automatic rebalancing with minimal data movement when nodes join/leave.</li>
+    <li><b>Geo:</b> XDR (async active-active cross-datacenter) and multi-site clustering (sync, strong consistency) for DR, locality, and global data hubs.</li>
+   </ul>
+   <h3>Reliability, monitoring, performance in production</h3>
+   <ul>
+    <li><b>Reliability:</b> self-healing clusters, replication factor 2, automatic failover, 99.999% availability; strong-consistency mode for no data loss.</li>
+    <li><b>Observability:</b> you've run Grafana + Datadog; Aerospike exposes Prometheus metrics + monitoring tooling. Talk latency percentiles (P99/P99.9), throughput, and capacity headroom as the things you watch.</li>
+    <li><b>Working with DevOps/platform teams:</b> you've done IaC (Terraform), containerization, VPC/IAM. Frame yourself as someone who partners on capacity planning, deployment automation, and SLO definition — not throws it over the wall.</li>
+   </ul>
+   <div class="callout"><span class="eyebrow">Sizing soundbite</span><p style="margin-bottom:0">"Aerospike sizing starts from the index: ~64 bytes per key in RAM, so a billion keys is ~64GB of index; then size SSD for the data set and NICs/throughput for TPS. Because it's SSD-first, you land far fewer nodes than a RAM-only store." Saying this shows real platform fluency.</p></div>
+  </section>
+
+  <section id="t4">
+   <span class="tag">Theme 4</span>
+   <h2>4 · Hands-on technical engagement &amp; developer collaboration</h2>
+   <ul>
+    <li><b>Building PoCs:</b> you own end-to-end POCs — discovery to a working, customer-specific demo. For Aerospike, that means standing up a cluster (Docker/K8s), loading representative data, wiring the client SDK (Python/Java/Go/Node/C#), and proving the use-case metric (latency/throughput).</li>
+    <li><b>Performance validation:</b> know the tools — <b>ACT</b> (Aerospike Certification Tool, validates SSD/real-world I/O), <b>asbench</b> for load, and YCSB for cross-DB benchmarking. Validate against the customer's actual SLA and data shape, not vendor headline numbers.</li>
+    <li><b>Troubleshooting:</b> your instinct — reproduce, isolate the layer (client vs network vs storage), read the metrics, tune deliberately. You cut debugging time 70%+ building tooling at BrowserStack.</li>
+    <li><b>Partnering with app teams:</b> you meet developers where they are — SDK guidance, data-model reviews, access-pattern design, and reference implementations they can copy. This is exactly the "empower customers to self-serve" part of the JD.</li>
+   </ul>
+   <div class="band"><span class="eyebrow">Code fluency</span><p style="margin-bottom:0">Aerospike's client is a simple put/get/operate model over records/bins. You can speak to writing a quick Python or Java client to prove a pattern, and to building automation (you've built Claude/MCP-driven workflows). You don't need to be a DBA — you need to prototype fast and reason about performance. That's your lane.</p></div>
+  </section>
+
+  <section id="t5">
+   <span class="tag">Theme 5</span>
+   <h2>5 · Pre-sales solution engagement &amp; cross-functional work</h2>
+   <ul>
+    <li><b>Demos &amp; evaluations:</b> you tailor demos to the customer's use case and persona, and run structured POCs with agreed success criteria. Reusable demo assets scale this across accounts.</li>
+    <li><b>Requirements to architecture:</b> your discovery framework (section 8) turns business needs into a workable design with explicit trade-offs (latency vs cost vs consistency).</li>
+    <li><b>Feedback loop to sales &amp; product:</b> you log field requirements and turn them into <em>patterns</em> ("N customers need X") so product hears signal — and you spot what's worth productizing.</li>
+    <li><b>Working with AEs:</b> shared account plan, you own technical strategy and risk, protect credibility by never over-claiming.</li>
+   </ul>
+  </section>
+
+  <section id="arch">
+   <span class="tag">Be ready to sketch</span>
+   <h2>6 · Whiteboard-ready reference architectures</h2>
+   <p>Liang may ask you to design one live. Have these three in your head; narrate the trade-offs as you draw.</p>
+   <details open>
+    <summary>A · Real-time fraud detection</summary>
+    <div class="flow">Txn stream --> Kafka --> Flink (enrich w/ features, rules) --> Aerospike feature store (&lt;ms reads)<br>ML model scores using features from Aerospike --> decision (approve/deny) in &lt;50ms<br>Aerospike --(CDC)--> lakehouse for model retraining</div>
+    <p class="small">Trade-offs to mention: tail latency compounds across multi-step lookups, so predictable P99 matters more than average; strong consistency for balance/limit checks; feature store must be fresh (streaming updates).</p>
+   </details>
+   <details>
+    <summary>B · Personalization / recommendation serving</summary>
+    <div class="flow">User events --> Kafka --> Flink (sessionization, aggregates) --> Aerospike profile+feature store<br>App --> Aerospike (real-time profile + features) --> model --> ranked content<br>Batch features from warehouse --> Aerospike (bulk load)</div>
+    <p class="small">Trade-offs: hot-key handling for popular items; hybrid storage for large profile sets; XDR if serving multiple regions for locality.</p>
+   </details>
+   <details>
+    <summary>C · Redis replacement / caching consolidation</summary>
+    <div class="flow">App --> Aerospike (as cache + system of record, one tier)<br>Source DB --(CDC)--> Aerospike (keep cache fresh)<br>vs. legacy: App --> Redis cache --> separate DB (two tiers, RAM sprawl)</div>
+    <p class="small">Trade-offs / value: collapse two tiers into one, SSD economics cut node count and TCO dramatically, built-in persistence removes cache-miss cold-start risk, strong consistency where needed. This is the classic Aerospike land-and-expand.</p>
+   </details>
+  </section>
+
+  <section id="star">
+   <span class="tag">Your ammunition</span>
+   <h2>7 · Technical STAR stories</h2>
+   <div class="star"><p><b>Story 1 · Real-time CDC architecture</b> (themes 1, 2, 5)</p><p><b>S/T:</b> Enterprise customer needed real-time sync across heterogeneous systems without brittle dual-writes. <b>A:</b> Designed CDC off source DBs (Cassandra, Oracle) into Kafka, Flink for stateful transforms/joins, out to downstream sinks and a warehouse; chose CDC to avoid dual-write drift and Flink for exactly-once. Reasoned explicitly about throughput, latency, and consistency. <b>R:</b> Solved the sync problem and became the customer's primary technical advisor. <b>Bridge:</b> "That pipeline needs a sub-ms serving layer at the end — exactly Aerospike's slot."</p></div>
+   <div class="star"><p><b>Story 2 · Cloud-native deployment under pressure</b> (theme 3)</p><p><b>S/T:</b> Needed reproducible POC environments across AWS and Azure during high-pressure escalations. <b>A:</b> Built with Terraform, Docker, Kubernetes; VPC networking, IAM controls, Grafana + Datadog observability; automated so environments were consistent and fast to stand up. <b>R:</b> Reliable environments that de-risked evaluations and let me focus on the customer's use case, not firefighting infra.</p></div>
+   <div class="star"><p><b>Story 3 · Performance troubleshooting &amp; tooling</b> (theme 4)</p><p><b>S/T:</b> Debugging cycles were slow and blocking customer progress. <b>A:</b> Built debugging tools and a reproducible method — isolate the layer, read metrics, tune deliberately. <b>R:</b> Cut debugging time 70%+ and unblocked customers faster. Shows hands-on validation instinct.</p></div>
+   <div class="star"><p><b>Story 4 · The rescue</b> (ownership + fast technical ramp)</p><p><b>S/T:</b> Senior engineer left mid-project on a high-value Kafka POC at risk. <b>A:</b> Ramped fast on the distributed streaming stack, rebuilt the plan, re-engaged stakeholders, drove hands-on with honest expectation-setting. <b>R:</b> Technical success; SE of the Quarter, Americas. <b>Use it for:</b> "how do you handle unfamiliar tech / uncertainty" — proves you'll ramp on Aerospike fast.</p></div>
+   <div class="star"><p><b>Story 5 · Field-to-product feedback</b> (theme 5)</p><p><b>S/T:</b> Recurring customer asks weren't reaching product as signal. <b>A:</b> Logged requirements, grouped into patterns, fed them to product; built reusable demo assets and a knowledge base. <b>R:</b> Faster team output (RFP response -40%) and product influence.</p></div>
+  </section>
+
+  <section id="discovery">
+   <span class="tag">Your flagged gap — nail this</span>
+   <h2>8 · A discovery framework you can name and walk through</h2>
+   <p>When discovery comes up, don't wing it — walk Liang through this repeatable flow. Having a named, structured method <em>is</em> the answer to "navigating discovery."</p>
+   <table>
+    <thead><tr><th>Stage</th><th>What you're after</th><th>Questions you ask</th></tr></thead>
+    <tbody>
+     <tr><td><b>1 · Business goal</b></td><td>The outcome and who owns it</td><td>"What business result is this initiative tied to? Who's accountable for it?"</td></tr>
+     <tr><td><b>2 · Current state</b></td><td>Existing architecture &amp; stack</td><td>"Walk me through today's data flow. What's serving this now — Redis, Cassandra, an RDBMS?"</td></tr>
+     <tr><td><b>3 · Pain &amp; trigger</b></td><td>The specific problem &amp; why now</td><td>"Where does it hurt — latency, cost, scale, reliability? What changed to make this urgent?"</td></tr>
+     <tr><td><b>4 · Quantify</b></td><td>Numbers to size &amp; justify</td><td>"What's your data volume, growth, TPS, P99 target, node count/cost trend?"</td></tr>
+     <tr><td><b>5 · Constraints</b></td><td>Non-negotiables</td><td>"Cloud vs on-prem? Data residency (RBI/MAS)? Consistency needs? Team skills?"</td></tr>
+     <tr><td><b>6 · Success criteria</b></td><td>The agreed finish line</td><td>"If a POC proves X at Y latency and Z cost, is that a win? Who signs off?"</td></tr>
+    </tbody>
+   </table>
+   <div class="callout"><span class="eyebrow">The two habits that fix "navigating discovery"</span><p style="margin-bottom:0"><b>1)</b> Ask before you pitch — resist proposing Aerospike until you understand workload shape and pain. <b>2)</b> Always land stage 6 (success criteria) before any POC starts, so the evaluation has a clear, mutually-agreed finish line. State both explicitly to Liang.</p></div>
+  </section>
+
+  <section id="ask">
+   <span class="tag">Interview him back</span>
+   <h2>9 · Questions to ask Liang (Senior SA peer)</h2>
+   <div class="grid2">
+    <div class="card"><p style="margin:0">"What do the most technically successful POCs at Aerospike have in common — and where do they usually stall?"</p></div>
+    <div class="card"><p style="margin:0">"How much of your APAC work is greenfield real-time vs. Redis/Cassandra replacement, and how does the design conversation differ?"</p></div>
+    <div class="card"><p style="margin:0">"When customers push on Aerospike vs. a managed cloud DB like DynamoDB, what's the design argument that lands?"</p></div>
+    <div class="card"><p style="margin:0">"How do SAs here work with customers' platform/DevOps teams during production rollout — how hands-on do you get?"</p></div>
+    <div class="card"><p style="margin:0">"What's the trickiest architecture problem you've solved for an APAC customer recently?"</p></div>
+    <div class="card"><p style="margin:0">"How do you keep the feature-store / AI use cases sharp given how fast that space is moving?"</p></div>
+   </div>
+  </section>
+
+  <section id="drill" style="border-bottom:none">
+   <span class="tag">Test yourself</span>
+   <h2>10 · Rapid-fire technical drill</h2>
+   <details><summary>OLTP vs OLAP — where does Aerospike sit?</summary><p>OLTP / real-time operational serving layer. It complements, not replaces, an analytical warehouse/lakehouse.</p></details>
+   <details><summary>How do you decide relational vs NoSQL key-value?</summary><p>Reason from access patterns + SLAs: known key-based access at extreme scale/low latency → key-value; complex joins, ad-hoc queries, strong relational integrity → relational.</p></details>
+   <details><summary>Why does tail latency (P99) matter more than average in fraud/personalization?</summary><p>These are multi-step pipelines; user-facing time is bounded by the slowest lookup, and variable latency compounds across many parallel reads, so P99/P99.9 is what users actually feel.</p></details>
+   <details><summary>What is CDC and why prefer it over dual-writes?</summary><p>Change Data Capture streams row-level changes from the source DB's transaction log. It avoids dual-write drift/consistency bugs and decouples systems in real time.</p></details>
+   <details><summary>How does Aerospike scale, and why fewer nodes?</summary><p>Vertical (multi-threaded, big NVMe boxes) plus horizontal (shared-nothing, 4096 auto-sharded partitions, auto-rebalance). SSD-first HMA means far fewer nodes than RAM-only stores → lower TCO.</p></details>
+   <details><summary>How would you size an Aerospike cluster at a high level?</summary><p>Start from the index (~64 bytes/key in RAM), size SSD for the data set, size throughput/NICs for TPS, add replication factor and headroom; pick storage engine (in-mem/hybrid/all-flash) per namespace.</p></details>
+   <details><summary>How do you validate performance in a POC honestly?</summary><p>Test against the customer's real data shape and SLA, not headline numbers — use ACT for SSD validation, asbench/YCSB for load, and measure P99 under realistic mixed workloads.</p></details>
+   <details><summary>How do you run discovery? (the flagged one)</summary><p>Named flow: business goal to current state to pain/trigger to quantify to constraints to agreed success criteria. Ask before pitching; lock the finish line before any POC.</p></details>
+  </section>
+
+  </main>
+ </div>
+</div>
+<script>
+ window.GleanBridge.postMessage({actionId:'export-pdf',type:'glean-add-menu',metadata:{label:'Export as PDF',icon:'export'}});
+ window.GleanBridge.onMessage('action',function(data){if(data.actionId==='export-pdf')window.print();});
+ const links=document.querySelectorAll('.toc a');const secs=[...document.querySelectorAll('section')];
+ const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>obs.observe(s));
+ links.forEach(l=>l.addEventListener('click',ev=>{ev.preventDefault();document.querySelector(l.getAttribute('href')).scrollIntoView({behavior:'smooth'});}));
+</script>
+</body></html>
