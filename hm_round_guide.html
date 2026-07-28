@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aerospike SA — Aveek Round Prep</title>
+<style>
+:root {
+  --artifact-background: #ffffff;
+  --artifact-background-light: #f1f3f6;
+  --artifact-background-mid: #e9ecf1;
+  --artifact-border-light: #e3e6ec;
+  --artifact-border-dark: #cdd2db;
+  --artifact-primary-brand: #3559e6;
+  --artifact-primary-highlight: #0d0f14;
+  --artifact-primary-hover: #2442b8;
+  --artifact-selected: #eaeefc;
+  --artifact-text-primary: #11141a;
+  --artifact-text-secondary: #5c6470;
+  --artifact-text-highlight: #e8eefc;
+  --artifact-positive-background: #e8f6ee;
+  --artifact-positive-text: #11141a;
+  --artifact-positive: #159a6a;
+  --artifact-negative: #dc4c4c;
+}
+html[data-theme='dark'] {
+  --artifact-background: #0a0b0e;
+  --artifact-background-light: #121419;
+  --artifact-background-mid: #181b22;
+  --artifact-border-light: #23262e;
+  --artifact-border-dark: #343844;
+  --artifact-primary-brand: #6a92ff;
+  --artifact-primary-highlight: #f5f7fb;
+  --artifact-primary-hover: #88a8ff;
+  --artifact-selected: #1a2030;
+  --artifact-text-primary: #eef0f4;
+  --artifact-text-secondary: #9aa0ad;
+  --artifact-text-highlight: #14213d;
+  --artifact-positive-background: #0e2a1d;
+  --artifact-positive-text: #c8f5da;
+  --artifact-positive: #46d39a;
+  --artifact-negative: #ff6b6b;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px; font-weight: 400; line-height: 1.6; letter-spacing: -0.005em;
+  background-color: var(--artifact-background); color: var(--artifact-text-primary);
+  margin: 0; padding: 0;
+}
+.shell { max-width: 1100px; margin: 0 auto; padding: 56px 32px 96px; }
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .toc { position: static !important; } }
+h1, h2, h3 { font-family: "Inter", sans-serif; line-height: 1.05; letter-spacing: -0.02em; color: var(--artifact-text-primary); }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); font-weight: 300; margin: 0 0 14px; }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2.3rem); font-weight: 400; margin: 0 0 20px; }
+h3 { font-size: 1.25rem; font-weight: 500; margin: 26px 0 10px; }
+h4 { font-size: 1rem; font-weight: 600; margin: 18px 0 6px; }
+p { margin: 0 0 14px; }
+.eyebrow { font-family: "SF Mono","IBM Plex Mono","Consolas",monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--artifact-text-secondary); margin-bottom: 18px; }
+.hero { border-bottom: 1px solid var(--artifact-border-light); padding-bottom: 40px; margin-bottom: 40px; }
+.hero .lede { font-size: 1.15rem; color: var(--artifact-text-secondary); max-width: 720px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chip { font-family: "SF Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px; border: 1px solid var(--artifact-border-dark); border-radius: 5px; color: var(--artifact-text-secondary); }
+.toc { position: sticky; top: 28px; align-self: start; font-size: 13px; }
+.toc .eyebrow { margin-bottom: 12px; }
+.toc a { display: block; color: var(--artifact-text-secondary); text-decoration: none; padding: 5px 0; border-left: 2px solid transparent; padding-left: 12px; transition: color .15s, border-color .15s; }
+.toc a:hover { color: var(--artifact-primary-brand); border-left-color: var(--artifact-primary-brand); }
+section { margin-bottom: 52px; scroll-margin-top: 24px; }
+.section-num { font-family: "SF Mono", monospace; font-size: 12px; color: var(--artifact-primary-brand); letter-spacing: 0.1em; }
+.card { background: var(--artifact-background-light); border: 1px solid var(--artifact-border-light); border-radius: 8px; padding: 22px 24px; margin: 16px 0; }
+.card h4 { margin-top: 0; }
+.band { background: var(--artifact-text-highlight); color: var(--artifact-text-primary); border-radius: 8px; padding: 22px 24px; margin: 18px 0; }
+.band .eyebrow { color: var(--artifact-primary-hover); }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 7px; }
+.quote { font-style: italic; color: var(--artifact-text-primary); border-left: 3px solid var(--artifact-primary-brand); padding: 4px 0 4px 18px; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+th { font-family: "SF Mono", monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--artifact-text-secondary); text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--artifact-border-dark); vertical-align: top; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--artifact-border-light); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+.pill { display: inline-block; font-family: "SF Mono", monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; background: var(--artifact-selected); color: var(--artifact-primary-hover); margin-bottom: 8px; }
+strong { font-weight: 600; }
+.q { font-weight: 600; color: var(--artifact-text-primary); margin-bottom: 4px; }
+.a { color: var(--artifact-text-secondary); margin-bottom: 18px; }
+.star-grid { display: grid; gap: 4px; }
+.star-grid .lbl { font-family: "SF Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--artifact-primary-brand); }
+a.inline { color: var(--artifact-primary-brand); text-decoration: none; }
+@media print {
+  body { margin: 0; padding: 0.4in 0.6in; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .shell { max-width: 100% !important; width: 100% !important; padding: 0 !important; }
+  .layout { grid-template-columns: 1fr !important; }
+  .toc { display: none !important; }
+  section, .card, .band { break-inside: avoid; margin-bottom: 20px !important; }
+  .card, .band { box-shadow: none !important; border: 1px solid rgba(0,0,0,0.1); }
+  table, thead { break-inside: avoid; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  button, [role="button"] { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hero">
+    <div class="eyebrow">Aerospike · Solutions Architect · Interview Prep</div>
+    <h1>The Aveek Round</h1>
+    <p class="lede">Customer engagement, consultative mindset, and pre-sales readiness. This is a conversational, experience-driven round — not a technical grilling. Aveek is assessing whether you can build credibility with both technical and business stakeholders, learn fast in new domains, and grow into a trusted advisor for customers across the region.</p>
+    <div class="meta-row">
+      <span class="chip">Consultative</span>
+      <span class="chip">Learning Agility</span>
+      <span class="chip">Executive Presence</span>
+      <span class="chip">Warm &amp; Story-Driven</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc">
+      <div class="eyebrow">On this page</div>
+      <a href="#read">0 · How Aveek reads you</a>
+      <a href="#problem">1 · Customer problem solving</a>
+      <a href="#agility">2 · Technical breadth &amp; learning agility</a>
+      <a href="#presales">3 · Pre-sales &amp; solution engagement</a>
+      <a href="#presence">4 · Communication &amp; presence</a>
+      <a href="#growth">5 · Collaboration &amp; growth mindset</a>
+      <a href="#stories">6 · STAR stories</a>
+      <a href="#questions">7 · Likely questions</a>
+      <a href="#ask">8 · Questions to ask Aveek</a>
+      <a href="#drill">9 · Rapid-fire drill</a>
+      <a href="#dayof">10 · Day-of checklist</a>
+    </nav>
+
+    <main>
+      <section id="read">
+        <div class="eyebrow"><span class="section-num">00</span> &nbsp;The lens</div>
+        <h2>How Aveek is reading you</h2>
+        <p>You have already cleared the technical bar (Debarun, Liang) and the business-value bar (Venkatesh). This round tests something softer and just as decisive: <strong>would customers trust you, and would you keep growing?</strong> A consultative-mindset round rewards three behaviors.</p>
+        <div class="two-col">
+          <div class="card">
+            <span class="pill">Behavior 1</span>
+            <h4>Curiosity over answers</h4>
+            <p>Consultative means you ask before you tell. Show you lead with questions to understand the customer's world, and that you are genuinely energized by learning new domains — not just deploying what you already know.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Behavior 2</span>
+            <h4>Credibility through structure</h4>
+            <p>Trust is built by being clear and organized, not by knowing everything. Answer in structured arcs, admit what you don't know cleanly, and show how you'd find out.</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="pill">Behavior 3</span>
+          <h4>Warmth and presence</h4>
+          <p>This is the most human round of the loop. Be conversational, tell stories, show enthusiasm for the mission and the region. Aveek is imagining you in front of a customer and inside the team — likability and coachability carry real weight here. Lean on the communication strength you were already praised for in Round 1.</p>
+        </div>
+        <div class="band">
+          <div class="eyebrow">The through-line</div>
+          <p style="margin:0;">Every answer should quietly signal: <strong>"I understand the customer, I learn fast, I'm honest, and I'm easy to work with."</strong> That is the whole round.</p>
+        </div>
+      </section>
+
+      <section id="problem">
+        <div class="eyebrow"><span class="section-num">01</span> &nbsp;Theme 1</div>
+        <h2>Customer-focused problem solving</h2>
+        <p><em>Competency assessed: aligning technology discussions with customer needs.</em></p>
+        <p>The consultative instinct is to <strong>diagnose before you prescribe</strong>. Make it explicit that you don't reach for the product until you understand what the customer is measured on.</p>
+        <h3>Your discovery arc — say it out loud</h3>
+        <ol>
+          <li><strong>Business goal first</strong> — "What outcome are you accountable for? Faster fraud decisions? Lower infra cost? A product launch date?"</li>
+          <li><strong>Current-state pain</strong> — where it breaks today, what it costs them, why now.</li>
+          <li><strong>Workload &amp; constraints</strong> — throughput, latency SLA, data size/growth, consistency, compliance.</li>
+          <li><strong>Translate to architecture</strong> — only now map the technical solution, tied back to their metric.</li>
+          <li><strong>Agree what "success" looks like</strong> — co-define the finish line so an evaluation can't drift.</li>
+        </ol>
+        <div class="card">
+          <h4>Balancing depth with outcome</h4>
+          <p>A sales leader worries about SAs who over-engineer. Signal that you match the depth to the audience and the deal stage: "I go as deep as the customer needs to feel confident — and no deeper. The goal is their outcome, not showing everything the platform can do."</p>
+        </div>
+        <div class="quote">"I try to understand what the customer is actually measured on before I talk architecture. The technology only matters if it moves that number."</div>
+      </section>
+
+      <section id="agility">
+        <div class="eyebrow"><span class="section-num">02</span> &nbsp;Theme 2</div>
+        <h2>Technical breadth &amp; learning agility</h2>
+        <p><em>Competency assessed: ramping quickly and building credibility in evolving technology areas.</em></p>
+        <p>This theme is tailor-made for your best proof point — and it also disarms the "new to Aerospike / new to APAC" concern. <strong>Your superpower is speed of ramp, not prior familiarity.</strong></p>
+        <div class="band">
+          <div class="eyebrow">Your signature learning-agility story</div>
+          <p style="margin:0;">A senior engineer exited mid-project on a high-value enterprise Kafka engagement. You ramped on distributed streaming fast, took full ownership, and drove the POC to technical success — earning <strong>SE of the Quarter across the Americas</strong>. That is learning agility with a business outcome attached. Use it here.</p>
+        </div>
+        <h3>The breadth to reference</h3>
+        <ul>
+          <li><strong>Databases &amp; distributed systems</strong> — Kafka, Flink, CDC, NoSQL/relational integrations, and now Aerospike's HMA, consistency model, and multi-model design (which you've studied deeply this loop).</li>
+          <li><strong>Cloud &amp; infra</strong> — AWS and Azure, Docker, Kubernetes, Terraform, observability (Grafana, Datadog).</li>
+          <li><strong>Modern AI/agentic</strong> — Streaming Agents, LLM + MCP workflows — shows you stay at the frontier.</li>
+        </ul>
+        <h3>How you learn (have a real method)</h3>
+        <p>Don't just say "I'm a fast learner." Describe the mechanism: "I start with the official docs and a hands-on sandbox, find the one differentiator that matters, then pressure-test my understanding by explaining it back simply and finding where it breaks. I learn by teaching and by building." <span style="color:var(--artifact-text-secondary)">(This is literally what you did preparing for this loop — spin up the Aerospike free tier / Docker image so you can say you've touched it.)</span></p>
+        <div class="quote">"I don't need to already know a technology to be credible on it — I need to ramp fast, be honest about where I am, and add value quickly. That's a muscle I've built through every role."</div>
+      </section>
+
+      <section id="presales">
+        <div class="eyebrow"><span class="section-num">03</span> &nbsp;Theme 3</div>
+        <h2>Pre-sales &amp; solution engagement</h2>
+        <p><em>Competency assessed: readiness to operate effectively in a customer-facing pre-sales role.</em></p>
+        <div class="two-col">
+          <div class="card">
+            <h4>Supporting evaluations &amp; workshops</h4>
+            <p>You've owned end-to-end POCs from discovery to implementation as the primary technical point of contact. Emphasize the discipline: <strong>co-defined success criteria and a clear finish line</strong> so evaluations don't drift — directly answering the discovery-depth feedback from earlier in the loop.</p>
+          </div>
+          <div class="card">
+            <h4>Explaining trade-offs</h4>
+            <p>Show judgment, not just knowledge: when to position strong consistency vs. AP mode, when Aerospike is the real-time layer feeding a warehouse rather than a replacement, and when it's honestly <em>not</em> the fit. Honest positioning builds trust and protects the AE.</p>
+          </div>
+        </div>
+        <h3>Partnering with sales to move deals</h3>
+        <p>Frame the AE relationship as a true partnership: "The AE owns the commercial relationship and the economic buyer; I own the technical strategy, the technical champion, and de-risking the evaluation. We win or lose together — and my job is to remove technical doubt so the deal can progress."</p>
+        <div class="card">
+          <span class="pill">Commercial proof</span>
+          <p style="margin:0;">Supported a <strong>$3.88M</strong> PepsiCo enterprise investment · influenced <strong>~$2M</strong> in expansion · <strong>100%+</strong> of targets FY21–24 · SE of the Quarter. Weave these in as evidence you already operate at the tech-business intersection.</p>
+        </div>
+      </section>
+
+      <section id="presence">
+        <div class="eyebrow"><span class="section-num">04</span> &nbsp;Theme 4</div>
+        <h2>Communication &amp; executive presence</h2>
+        <p><em>Competency assessed: ability to represent Aerospike in customer interactions.</em></p>
+        <p>This is your home turf — prove it live by <strong>the way you answer</strong>, not by claiming you're a good communicator. Structure every answer, adapt to the audience, and be calm and clear.</p>
+        <h3>Translate feature → outcome (rehearse these)</h3>
+        <table>
+          <tr><th>Feature</th><th>What you actually say</th></tr>
+          <tr><td>Sub-millisecond latency</td><td>"You decide before the transaction clears — you stop fraud in the moment, not after."</td></tr>
+          <tr><td>Hybrid Memory Architecture</td><td>"Same workload on ~80% fewer servers — real budget back and less to operate."</td></tr>
+          <tr><td>Strong consistency / ACID</td><td>"You can run payments on a NoSQL database without ever risking a wrong balance."</td></tr>
+          <tr><td>Multi-model, one engine</td><td>"Consolidate a sprawl of caches and point stores into one platform — fewer systems, one team, lower cost."</td></tr>
+        </table>
+        <h3>The 30-second, jargon-free pitch</h3>
+        <div class="quote">"Aerospike is a database that lets companies act on data in real time — fraud checks, recommendations, payments — at massive scale, on a fraction of the hardware other databases need. Faster decisions, lower cost."</div>
+        <h4>Adapting to the room</h4>
+        <p><strong>Developer</strong> → API, data model, speed to build. &nbsp;<strong>Architect</strong> → latency at scale, consistency, integration, TCO. &nbsp;<strong>CxO</strong> → revenue protected, cost cut, risk reduced, time-to-market — one jargon-free sentence. You've presented to Director/VP/CFO audiences; say so.</p>
+      </section>
+
+      <section id="growth">
+        <div class="eyebrow"><span class="section-num">05</span> &nbsp;Theme 5</div>
+        <h2>Collaboration &amp; growth mindset</h2>
+        <p><em>Competency assessed: long-term potential and alignment with a collaborative, high-growth environment.</em></p>
+        <p>Sales leaders bet on trajectory as much as current skill. Show self-awareness, hunger, and how you take feedback — and turn your two known growth areas into evidence of exactly that.</p>
+        <div class="two-col">
+          <div class="card">
+            <h4>The APAC / India-customer gap</h4>
+            <p>"My accounts so far skew US enterprise. The enterprise motion transfers — discovery, executive alignment, mutual success plans. What I'm ramping on is APAC nuance: BFSI on-prem preferences, data-residency rules like RBI and MAS, local procurement. Being Bangalore-based on a strong regional team is exactly how I'll build that fast." <em>Own it, don't dodge.</em></p>
+          </div>
+          <div class="card">
+            <h4>Commercial confidence</h4>
+            <p>"I've always tied technical work to business outcomes — I influenced ~$2M expansion and supported a $3.88M investment. The craft I want to deepen is reading a deal's stage, forecasting, driving urgency. That's a growth direction I'm genuinely excited about."</p>
+          </div>
+        </div>
+        <h3>Seeking feedback &amp; improving</h3>
+        <p>Have a concrete example ready of feedback you received and acted on. The earlier loop itself is perfect: "I got feedback that I could sharpen my discovery approach, so I built a repeatable discovery framework and have been consciously leading with questions." That shows you metabolize feedback in real time — the most coachable signal there is.</p>
+        <div class="quote">"I take ownership of both the customer's outcome and my own growth. I'd rather be honest about what I'm still learning and ramp fast than pretend I've seen everything."</div>
+      </section>
+
+      <section id="stories">
+        <div class="eyebrow"><span class="section-num">06</span> &nbsp;Evidence</div>
+        <h2>STAR stories mapped to this round</h2>
+        <p>Four stories cover every theme. Keep each to ~90 seconds, lead with the situation, land on the outcome.</p>
+
+        <div class="card">
+          <span class="pill">Learning agility · ownership</span>
+          <div class="star-grid">
+            <div><span class="lbl">S/T</span> — Senior engineer left mid-project on a high-value Kafka POC at risk.</div>
+            <div><span class="lbl">A</span> — Ramped fast on distributed streaming, rebuilt the plan, drove the POC hands-on with honest expectation-setting.</div>
+            <div><span class="lbl">R</span> — Technical success; <strong>SE of the Quarter, Americas.</strong></div>
+            <div><span class="lbl">Message</span> — I ramp fast and can be trusted with the important deal.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill">Customer trust · value</span>
+          <div class="star-grid">
+            <div><span class="lbl">S/T</span> — Took over a critical PepsiCo implementation after a departure; confidence was shaken.</div>
+            <div><span class="lbl">A</span> — Rebuilt trust, executed a mutual success plan, aligned architecture to their business outcomes.</div>
+            <div><span class="lbl">R</span> — Contributed to a <strong>$3.88M</strong> enterprise investment.</div>
+            <div><span class="lbl">Message</span> — I rebuild confidence under pressure and protect revenue.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill">Consultative · expansion</span>
+          <div class="star-grid">
+            <div><span class="lbl">S/T</span> — Existing accounts had untapped potential.</div>
+            <div><span class="lbl">A</span> — Ran discovery and executive workshops, surfaced emerging use cases, aligned new capabilities to objectives.</div>
+            <div><span class="lbl">R</span> — Influenced <strong>~$2M</strong> in expansion.</div>
+            <div><span class="lbl">Message</span> — I listen for the next problem, not just close the current one.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill">Communication · presence</span>
+          <div class="star-grid">
+            <div><span class="lbl">S/T</span> — Needed executive buy-in (Director/VP/CFO) on a technical solution.</div>
+            <div><span class="lbl">A</span> — Reframed the architecture purely as cost avoided and time-to-value; ran the exec workshop.</div>
+            <div><span class="lbl">R</span> — Secured executive alignment and advanced the opportunity.</div>
+            <div><span class="lbl">Message</span> — I can move a room of business leaders, not just engineers.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="questions">
+        <div class="eyebrow"><span class="section-num">07</span> &nbsp;Prep</div>
+        <h2>Questions Aveek is likely to ask</h2>
+
+        <div class="q">"Tell me about a time you helped a customer solve a hard technical challenge."</div>
+        <div class="a">Use the Kafka rescue or PepsiCo story. Lead with the customer's problem and business stakes; land on the outcome and the trust you built — not the technical detail.</div>
+
+        <div class="q">"How do you explain something complex to a non-technical stakeholder?"</div>
+        <div class="a">Give your 30-second jargon-free pitch, then the principle: anchor to the metric they own, drop the jargon, use an analogy from their world. Show, don't tell.</div>
+
+        <div class="q">"How do you approach a technology or domain you've never worked with?"</div>
+        <div class="a">Describe your real method — docs + hands-on sandbox, find the one differentiator, explain it back simply, find where it breaks. Then cite the SE-of-the-Quarter ramp as proof it works.</div>
+
+        <div class="q">"How do you build credibility with a skeptical technical audience?"</div>
+        <div class="a">Honesty and structure: know the differentiator cold, admit the limits, and never bluff. "I'd rather say 'I'll confirm and come back' than lose trust with a wrong answer."</div>
+
+        <div class="q">"How do you partner with an Account Executive?"</div>
+        <div class="a">Shared plan; AE owns commercial and economic buyer, you own technical strategy, champion, and risk; win or lose together; make the AE look good.</div>
+
+        <div class="q">"Why pre-sales / why Aerospike / why now?"</div>
+        <div class="a">You already live at the tech-business intersection and love it; Aerospike is the leader for real-time, mission-critical data at the exact moment AI makes that layer critical; being Bangalore-based lets you help build a key growth market.</div>
+
+        <div class="q">"You're new to Aerospike and to APAC customers — why should we bet on you?"</div>
+        <div class="a">Enterprise motion transfers; you have the matching industry mix (healthcare/finance/retail via Centene, financial institutions, PepsiCo/M&amp;S); you ramp fast (proven); you're local, coachable, and joining a strong regional team. Own it with confidence.</div>
+
+        <div class="q">"Tell me about a time you received tough feedback."</div>
+        <div class="a">The discovery-sharpening feedback from this very loop — you built a repeatable framework and changed how you lead conversations. Real-time coachability.</div>
+      </section>
+
+      <section id="ask">
+        <div class="eyebrow"><span class="section-num">08</span> &nbsp;Your turn</div>
+        <h2>Questions to ask Aveek</h2>
+        <p>Ask questions that reveal consultative curiosity and long-term thinking — they double as signals about how you'd operate.</p>
+        <ul>
+          <li>"What separates the SAs who become genuine trusted advisors to customers from those who stay purely technical?"</li>
+          <li>"Where's the biggest growth opportunity for Aerospike in India right now — and what's the main barrier to capturing it?"</li>
+          <li>"What does the first 6–12 months of ramp look like for someone joining this team, and how do you like people to learn the customer base?"</li>
+          <li>"What's the most common reason a promising Aerospike evaluation stalls, and how does a strong SA help unstick it?"</li>
+          <li>"How does the team balance technical depth with commercial instinct — and how do you help people grow the commercial side?"</li>
+          <li>"What do you enjoy most about leading this team, and what kind of person thrives here?"</li>
+        </ul>
+      </section>
+
+      <section id="drill">
+        <div class="eyebrow"><span class="section-num">09</span> &nbsp;Warm-up</div>
+        <h2>Rapid-fire self-drill</h2>
+        <p>Cover the right column, say each answer aloud until it's natural.</p>
+        <table>
+          <tr><th>Prompt</th><th>Land on</th></tr>
+          <tr><td>Explain Aerospike to a business buyer in 30s</td><td>Act on data in real time — fraud, recs, payments — at massive scale on a fraction of the hardware. Faster decisions, lower cost.</td></tr>
+          <tr><td>How do you learn a new domain?</td><td>Docs + hands-on sandbox → find the one differentiator → explain it back simply → find where it breaks.</td></tr>
+          <tr><td>How do you handle the APAC gap?</td><td>Enterprise motion transfers; same industry mix; local, coachable, fast-ramping, strong team to learn from.</td></tr>
+          <tr><td>Turn "sub-ms latency" into an outcome</td><td>You decide before the transaction clears — you stop fraud in the moment.</td></tr>
+          <tr><td>How do you partner with an AE?</td><td>Shared plan; they own commercial, I own technical strategy + champion + risk; win or lose together.</td></tr>
+          <tr><td>A time you took feedback</td><td>Sharpened discovery this loop → built a repeatable framework → now lead with questions.</td></tr>
+          <tr><td>When would you NOT pitch Aerospike?</td><td>Pure ad-hoc analytics/OLAP — position it as the real-time layer feeding the warehouse. Honesty builds trust.</td></tr>
+        </table>
+      </section>
+
+      <section id="dayof">
+        <div class="eyebrow"><span class="section-num">10</span> &nbsp;Final pass</div>
+        <h2>Day-of checklist</h2>
+        <div class="two-col">
+          <div class="card">
+            <h4>Mindset</h4>
+            <ul style="margin-bottom:0;">
+              <li>Be <strong>warm and conversational</strong> — this is the most human round.</li>
+              <li>Diagnose before you prescribe; ask before you tell.</li>
+              <li>Lead every answer with the customer's outcome.</li>
+              <li>Structure your answers — it <em>is</em> the communication test.</li>
+              <li>Be honest about gaps; frame them as fast-ramp opportunities.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Have ready</h4>
+            <ul style="margin-bottom:0;">
+              <li>4 STAR stories, ~90 seconds each.</li>
+              <li>The 30-second jargon-free pitch.</li>
+              <li>Your feature→outcome translations.</li>
+              <li>Your APAC-gap and commercial-growth answers.</li>
+              <li>3–4 genuine questions for Aveek.</li>
+              <li>Ideally: "I spun up Aerospike myself and…" — do this before the call.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="band">
+          <div class="eyebrow">One line to carry in</div>
+          <p style="margin:0;">"I understand the customer, I learn fast, I'm honest about what I don't know, and I'm easy to work with." Everything else is detail.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+  window.GleanBridge.postMessage({
+    actionId: 'export-pdf',
+    type: 'glean-add-menu',
+    metadata: { label: 'Export as PDF', icon: 'export' }
+  });
+  window.GleanBridge.onMessage('action', function(data) {
+    if (data.actionId === 'export-pdf') window.print();
+  });
+</script>
+</body>
+</html>
